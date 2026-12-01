@@ -19,7 +19,8 @@ permalink: /programs
       <div class="card-body">
         <h5 class="card-title">E<sup>2</sup>M<sup>2</sup></h5>
         <p class="card-text">An introduction to R and workshop introducing the use of dynamical models in understanding ecological and epidemiological data.</p>
-         <p><em>Applications are now closed for the 2027 workshop. Stay tuned for more information</em></p>
+         <p><em>Applications are now closed for the 2027 workshop. Stay tuned for more information.</em></p>
+         <a href="https://e2m2.org/" class="btn btn-primary">Learn more</a>
       </div>
     </div>
   </div>
