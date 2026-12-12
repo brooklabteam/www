@@ -127,7 +127,7 @@ NAF, Treuer T, and **Brook CE**. Reproduction, seasonal morphology, and juvenile
 
 <h2>2016</h2>
 
-- Wesolowski A\*, Mensah K\*, **Brook CE**\*, Andrianjafimasy M, Winter A, Buckee CO, Razafindratsimendresy R, Tatem AJ, Héraud J-M±, and Metcalf CJE. 2016±. Introduction of Rubella-Containing-Vaccine to Madagascar: Implications for roll-out and local elimination across low-income countries. *Journal of the Royal Society Interface.* 13 (177): 20151101. \* =  equal lead contributions; ±=equal senior contributions. doi: [10.1098/rsif.2015.110](https://doi.org/10.1098/rsif.2015.110).
+- Wesolowski A\*, Mensah K\*, **Brook CE**\*, Andrianjafimasy M, Winter A, Buckee CO, Razafindratsimendresy R, Tatem AJ, Héraud J-M±, and Metcalf CJE. 2016±. Introduction of Rubella-Containing-Vaccine to Madagascar: Implications for roll-out and local elimination across low-income countries. *Journal of the Royal Society Interface.* 13 (117): 20151101. \* =  equal lead contributions; ±=equal senior contributions. doi: [10.1098/rsif.2015.1101](https://doi.org/10.1098/rsif.2015.1101).
 
 <h2>2015</h2>
 
