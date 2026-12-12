@@ -8,12 +8,9 @@
 
 Items surfaced during a content review that need a human decision before they can be fixed:
 
-**Functional errors (the news feed links/sorts wrong):**
-
-- `src/content/posts/2020-03-27-who-what-why-podcast.md` — the `date:` (`2019-04-16`) and `link:` (the Journal of Animal Ecology blog) were copy-pasted from the 2019 "disentangling" post. The post is about the **WhoWhatWhy podcast**, so the link points to the wrong site and the wrong date sorts it into 2019 on `/news`. Needs the correct WhoWhatWhy episode URL and intended date.
-- `src/content/posts/2020-04-03-the-naked-scientists.md` — `date: 2020-05-15` doesn't match the filename date (`2020-04-03`), so it sorts a month off. Confirm which date is correct.
-
 **Details to verify (names/numbers I shouldn't guess at):**
+
+- `src/content/posts/` — the 14 posts dated `01:00:00 +0300` show on `/news` (and in their stub URLs) one day before the date in their file name, because 01:00 in UTC+3 is the afternoon before in the site timezone (America/Los_Angeles). Jekyll did the same, so the live dates haven't changed. Newer posts use `-0700`. Changing an offset moves an external-link post's stub URL, so add a redirect for the old one.
 
 - `src/pages/publications.md` — author "Mendendall IH" is likely "Mendenhall IH" (Ian Mendenhall).
 - `src/pages/publications.md` — the *Parasites & Vectors* Babesial-infection paper (2019) lists "12 (51): 1307101933"; that page/article field looks corrupted.

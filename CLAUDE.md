@@ -105,7 +105,7 @@ These are Markdown files in `src/pages/`.
 | `values-and-policies.md` | `/values-and-policies` | |
 | `join.md` | `/join` | plus `join/*.md` |
 | `news.astro` | `/news` | Lists all posts automatically |
-| `programs.md` | `/programs` | plus `programs/bat-id-2025*.md` (BatID 2025 pages, `NoHeader.astro`) |
+| `programs.md` | `/programs` | plus the BatID 2025 pages `programs/bat-id-2025.md` and `programs/bat-id-2025/*.md` (`NoHeader.astro`) |
 
 ## Team Photos
 

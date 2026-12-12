@@ -53,6 +53,12 @@
 /news/2020-12-01-AG-post /news/meet-anecia 301
 /news/2020-12-01-ag-post /news/meet-anecia 301
 
+# Stub pages of external-link posts whose dates were corrected on 2026-12-12
+/2019/04/15/who-what-why-podcast.html /2020/03/27/who-what-why-podcast 301
+/2019/04/15/who-what-why-podcast /2020/03/27/who-what-why-podcast 301
+/2020/05/14/the-naked-scientists.html /2020/04/03/the-naked-scientists 301
+/2020/05/14/the-naked-scientists /2020/04/03/the-naked-scientists 301
+
 # Redirects from old mixed-case /news permalinks (permalinks are now lowercase)
 /news/SC2-Mada /news/sc2-mada 301
 /news/Biota /news/biota 301
