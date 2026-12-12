@@ -63,6 +63,11 @@ exclude = [
   '^https?://anthonylab\.vetmed\.ucdavis\.edu/',
   # lychee can't verify its certificate chain (browsers can):
   '^https?://(www\.)?niaid\.nih\.gov/',
+  # Loads in a browser but returns 404 to lychee (2026-12-12):
+  '^https?://(www\.)?isleroyalewolf\.org/participate/participate/interns\.html',
+  # Known dead, kept in old posts on purpose (2026-12-12):
+  '^https?://(www\.)?youtube\.com/watch\?v=y5_g_pjf0eE',
+  '^https?://(www\.)?covid19mg\.org/',
 ]
 
 # Built pages to skip (regexes on the file path). Per-site.

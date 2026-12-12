@@ -12,7 +12,7 @@ title: "Postdoctoral Scholar"
 
 
 <div class="bs-callout bs-callout-warning">
-  <p><a href="https://aprecruit.berkeley.edu/JPF05374">Apply here for the Brook Lab postdoc position in Bat Infectious Diseases.</a> Application review begins on June 25 and will be rolling thereafter.</p>
+  <p>Apply here for the Brook Lab postdoc position in Bat Infectious Diseases. Application review begins on June 25 and will be rolling thereafter.</p>
 </div>
 
 
@@ -56,5 +56,5 @@ Preferred qualifications:
 
 #### **Position Details**
 
-Details of compensation and application instructions are available <a href="https://aprecruit.berkeley.edu/JPF05374">here.</a> Please do not hesitate to reach out to Cara Brook at [cbrook@berkeley.edu](mailto:cbrook@berkeley.edu) with any questions.
+Details of compensation and application instructions are available here. Please do not hesitate to reach out to Cara Brook at [cbrook@berkeley.edu](mailto:cbrook@berkeley.edu) with any questions.
 
