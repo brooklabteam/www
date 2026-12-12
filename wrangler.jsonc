@@ -1,7 +1,9 @@
 {
   // Cloudflare Worker (static assets) for brooklab.org. Config: www-infra topics/build-and-deploy.md.
   // The Workers Builds build command is set in the dashboard (Workers Builds ignores [build] here):
-  //   bundle install && bundle exec jekyll build
+  //   npm run build   (Astro; output goes to _site)
+  // Preview (non-production branch) builds have their own build command in the same Builds settings,
+  // and each branch Preview copies it when the Preview is first created.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "www",
   "main": "src/worker.js",

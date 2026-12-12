@@ -6,9 +6,9 @@
 www.Rproj
 .DS_Store
 
-# Jekyll build output
+# Astro build output
 _site/
-.jekyll-cache/
+.astro/
 
 # Cloudflare Worker tooling
 node_modules/

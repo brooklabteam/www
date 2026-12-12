@@ -1,0 +1,32 @@
+---
+// Jekyll's _includes/header.html. The active link is chosen from the page title, as before.
+const { title } = Astro.props;
+const items = [
+  ["Research", "/research", "Research"],
+  ["Publications", "/publications", "Publications"],
+  ["Cara", "/cara-brook", "Cara Brook"],
+  ["Team", "/team", "Team"],
+  ["Values", "/values-and-policies", "Lab Values and Policies"],
+  ["Join", "/join", "Join the Lab"],
+  ["News", "/news", "News"],
+  ["Programs", "/programs", "Programs"],
+];
+---
+<header>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light rounded" aria-label="navbar">
+		<div class="container-fluid">
+		  <a class="navbar-brand" href="/">🦇 Brook Lab</a>
+		  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		  </button>
+
+		  <div class="collapse navbar-collapse" id="navbar">
+			<ul class="navbar-nav me-auto mb-2 mb-md-0">
+			  {items.map(([label, href, pageTitle]) => (
+			  <li class="nav-item"><a class={title === pageTitle ? "nav-link active" : "nav-link"} href={href}>{label}</a></li>
+			  ))}
+			</ul>
+		  </div>
+		</div>
+	  </nav>
+</header>

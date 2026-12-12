@@ -1,0 +1,17 @@
+---
+// Stub pages for external-link posts, at the dated URLs Jekyll gave them (a meta refresh to the article).
+import { render } from "astro:content";
+import Post from "../../../../layouts/Post.astro";
+import { getPosts } from "../../../../lib/posts.mjs";
+
+export async function getStaticPaths() {
+  const posts = (await getPosts()).filter((p) => p.external);
+  return posts.map((post) => ({
+    params: { year: post.year, month: post.month, day: post.day, stub: `${post.slug}.html`.replace(/\.html$/, "") },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+---
+<Post post={post}><Content /></Post>

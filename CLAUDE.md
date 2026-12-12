@@ -2,40 +2,54 @@
 
 ## Overview
 
-This is the [Brook Lab](https://brooklab.org) website — a Jekyll static site deployed as a Cloudflare Worker (static assets). Content is written in Markdown.
+This is the [Brook Lab](https://brooklab.org) website: an [Astro](https://astro.build) static site deployed as a Cloudflare Worker (static assets). Content is written in Markdown with inline HTML.
+
+**Not Jekyll any more (since 2026-12-12).** It was ported to Astro after [brooklabteam/www-ekipafanihy](https://github.com/brooklabteam/www-ekipafanihy) (the pilot) and [brooklabteam/www-coding4conservation](https://github.com/brooklabteam/www-coding4conservation); see `brooklabteam/www-infra` `topics/ssg-migration.md`. Older notes that mention `_posts/`, `_layouts/`, `_config.yml` or `bundle` no longer apply.
 
 ## Local Development
 
 ```bash
-bundle install          # install dependencies (first time or after Gemfile changes)
-bundle exec jekyll serve  # build and serve at http://localhost:4000
+npm install        # first time or after package.json changes
+npm run dev        # Astro dev server at http://localhost:4321
+npm run build      # build to _site (what Cloudflare deploys)
+node scripts/check-links.mjs   # internal link check on _site (CI runs it)
 ```
 
-Ruby version is pinned in `.ruby-version`. Use `bundle exec` for all Jekyll commands.
+Node is pinned in `.node-version`.
 
 ## Repository Structure
 
 ```
-_posts/        # news posts (Markdown)
-_layouts/      # page templates: default, page, post, home, noheader
-_includes/     # shared partials: header, footer, head, pagination
-assets/img/    # images for news posts
-assets/team/   # photos for the Team page
-*.md           # top-level site pages (research, team, publications, etc.)
-_config.yml    # site title, URL, plugins
+src/pages/*.md          # top-level pages (the file name is the URL: team.md is /team)
+src/pages/join/ programs/   # sub-pages (join/postdoc.md is /join/postdoc)
+src/pages/news.astro    # the /news index (all posts, newest first)
+src/pages/news/[slug].astro   # one page per hosted news post
+src/pages/[year]/[month]/[day]/[stub].astro   # stub pages for external-link posts (see below)
+src/pages/feed.xml.ts sitemap.xml.ts robots.txt.ts 404.astro   # generated files, same URLs as before
+src/content/posts/      # news posts (Markdown); the collection is defined in src/content.config.ts
+src/layouts/            # Base, Page, Home, NoHeader, Post
+src/components/         # Head, Header, Footer
+src/lib/posts.mjs       # post ordering, URLs and dates (site timezone America/Los_Angeles)
+src/site.mjs            # site title, description and URL
+src/integrations/outbound-ref.mjs   # adds ?ref=brooklab.org to links to other sites in built pages
+public/                 # copied as is: assets/ (images, style.css, team photos), programs/ (BatID files), _redirects
+astro.config.mjs        # outDir _site, build.format "file" (team.html is served at /team, no trailing slash)
 ```
+
+Page front matter: `layout: ../layouts/Page.astro` (add one `../` per folder level; `Home.astro` for the home page, `NoHeader.astro` for the BatID pages) and `title`. The nav links are hardcoded in `src/components/Header.astro`; the active link is chosen from the page title.
+
+**Markdown notes (kramdown to Astro):** a blank line ends an HTML block, so don't indent HTML after a blank line (it renders as a code block). A line ending in `\\` was a line break in kramdown; here write a single `\` at the end of the line. A bare `*` between two inline tags (for example `<sup>*</sup>`) is read as emphasis, so write `&#42;`.
 
 ## Adding a News Post
 
-Create a file in `_posts/` named `YYYY-MM-DD-short-title.markdown` with this front matter:
+Create a file in `src/content/posts/` named `YYYY-MM-DD-short-title.md` with this front matter:
 
 ```yaml
 ---
-layout: post
 title: Your Post Title Here
 date: 2025-01-01 01:00:00 -0700
 description: (optional)
-img: your-image.jpg        # filename only — file goes in assets/img/
+img: your-image.jpg        # filename only — file goes in public/assets/img/
 alt: Brief image alt text.
 tags: [tag1, tag2]
 permalink: /news/short-url-slug
@@ -65,7 +79,6 @@ There are two post patterns, and both show up together in the `/news` feed:
 
 ```yaml
 ---
-layout: post
 title: Cara appears on a CNN special about bats and COVID-19
 date: 2020-06-14 01:00:00 +0300
 img: bats-cnn.jpg
@@ -80,25 +93,25 @@ Do not give an external-link post a `permalink` — it has no on-site page worth
 
 ## Top-Level Pages
 
-These are Markdown files in the root directory. Each uses `layout: page` unless noted.
+These are Markdown files in `src/pages/`.
 
 | File | URL | Notes |
 |---|---|---|
-| `index.md` | `/` | `layout: home` |
+| `index.md` | `/` | `layout: Home.astro` |
 | `research.md` | `/research` | |
 | `publications.md` | `/publications` | |
 | `cara-brook.md` | `/cara-brook` | |
-| `team.md` | `/team` | Team member photos live in `assets/team/` — see below |
+| `team.md` | `/team` | Team member photos live in `public/assets/team/`, see below |
 | `values-and-policies.md` | `/values-and-policies` | |
-| `join.md` | `/join` | |
-| `news.md` | `/news` | Lists all posts automatically |
-| `programs.md` | `/programs` | |
+| `join.md` | `/join` | plus `join/*.md` |
+| `news.astro` | `/news` | Lists all posts automatically |
+| `programs.md` | `/programs` | plus `programs/bat-id-2025*.md` (BatID 2025 pages, `NoHeader.astro`) |
 
 ## Team Photos
 
-Photos for `team.md` live in `assets/team/`. All headshots must be **exactly 600×600 px** (square, 1:1). When adding a new photo:
+Photos for `team.md` live in `public/assets/team/`. All headshots must be **exactly 600×600 px** (square, 1:1). When adding a new photo:
 
-1. **Save the original** (unmodified) into `assets/team/originals/` first.
+1. **Save the original** (unmodified) into `public/assets/team/originals/` first.
 2. Crop the working copy to a square, centered on the person's face, and resize to exactly 600×600 px. If the source is slightly smaller than 600px, a small upscale is fine; the page needs every photo at the same size.
 3. Reference the cropped file in `team.md` as usual.
 
@@ -106,24 +119,23 @@ This ensures consistent appearance across all team member photos on the page.
 
 ## Navigation
 
-Nav links are hardcoded in `_includes/header.html`. To add/remove a nav item, edit that file directly.
+Nav links are hardcoded in `src/components/Header.astro`. To add or remove a nav item, edit that file directly.
 
 ## Site Configuration
 
-`_config.yml` holds the site title, URL (`https://brooklab.org`), timezone, and plugins. The only registered plugin is `jekyll-sitemap`.
+`src/site.mjs` and `astro.config.mjs` hold the site title, description and URL (`https://brooklab.org`). Change both together (and `ANALYTICS_HOSTS` in `src/worker.js`) if the URL ever changes.
 
-`_plugins/outbound_ref_param.rb` is a local build plugin (no gem, always loaded): it appends `?ref=<this site's hostname>` (derived from `_config.yml`'s `url`, e.g. `brooklab.org`) to outbound links at build time, so referrer analytics on the destination site show traffic came from here. It only touches `<a href="...">` tags pointing to an absolute `http(s)` URL on a different hostname, and skips links that already carry a `ref` param. This plugin is shared verbatim across the Brook Lab team's Jekyll sites (coding4conservation, ekipafanihy, e2m2) — it needs no per-site changes since the hostname comes from each site's own `_config.yml`.
+`src/integrations/outbound-ref.mjs` appends `?ref=<this site's hostname>` to outbound `<a href>` links at build time (the port of the old Jekyll plugin `_plugins/outbound_ref_param.rb`). It skips links that already carry a `ref` param. The canonical copy is `www-infra/shared/src/integrations/outbound-ref.mjs`; it is shared across the Brook Lab sites.
 
 ## Deployment
 
-- **Production:** the Cloudflare Worker `www` builds and deploys automatically from `main` (Workers Builds: `bundle install && bundle exec jekyll build`, then `npx wrangler deploy`). No manual step needed after pushing. See the Cloudflare Worker section below.
-- **CI:** GitHub Actions (`.github/workflows/jekyll.yml`) runs `jekyll build`, HTMLProofer, and a CV-link check on every push/PR to verify the build.
+- **Production:** the Cloudflare Worker `www` builds and deploys automatically from `main` (Workers Builds: `npm run build`, then `npx wrangler deploy`). No manual step needed after pushing.
+- **Previews:** every other branch and PR gets a preview on `*.carabrook.workers.dev`. Preview (non-production) builds have their own build command in the Worker's Builds settings (`npm run build`), and each branch Preview copies that setting when it is first created; a later change does not reach an existing Preview.
+- **CI:** GitHub Actions (`.github/workflows/build.yml`) runs the redirect status-code check, `npm run build`, the internal link check, the lowercase-permalink check, the CV-link check, `npm audit --audit-level=high` and `wrangler deploy --dry-run` on every push/PR.
 
 ## Todo
 
-- Explore migrating from Jekyll to Eleventy
 - Explore consolidating external sites (e2m2, coding4conservation, batid)
-- Explore dependencies/build management for ekipafanihy-www
 
 ## Cloudflare Worker
 
@@ -131,5 +143,5 @@ The site runs as the Cloudflare Worker `www` (moved from Cloudflare Pages in Dec
 
 - `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
 - `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `brooklab.org` forwards to Plausible; previews and `workers.dev` get an inert response.
-- `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
-- `_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302 when none is written. CI enforces this.
+- `package.json` has Astro and `wrangler`; `.node-version` pins Node.
+- `public/_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302 when none is written. CI enforces this.

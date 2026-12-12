@@ -1,0 +1,22 @@
+---
+// Jekyll's _layouts/post.html (inside default.html). `link` makes the page an external-link stub.
+import Base from "./Base.astro";
+const { post } = Astro.props;
+---
+<Base title={post.data.title} description={post.data.description} ogimage={post.data.ogimage} link={post.data.link} url={post.url}>
+  <article id="post-idgoeshere">
+    <header class="entry-header">
+      <h1 class="entry-title">{post.data.title}</h1>
+      <div class="entry-meta">
+        <span class="entry-date">{post.long}</span>
+      </div>
+    </header>
+    <div class="entry-content">
+      <slot />
+    </div>
+  </article>
+
+  {post.data.link ? <p><a class="external-link" href={post.data.link}>Original article</a></p> : null}
+
+  <a href="/news">Back to News</a>
+</Base>
