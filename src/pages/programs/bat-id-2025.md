@@ -133,7 +133,7 @@ Some recommended local restaurants that are unlikely to require reservations inc
 
 - **53rd Street**
   - [Giordano’s Pizza](https://giordanos.com/locations/hyde-park/) 
-  - [Pizza Capri](https://www.pizzacapri.com/hyde-park/) 
+  - [Pizza Capri](https://www.pizzacapri.com/) 
   - [Strings Ramen](https://www.stringsramen.com) 
 
 #### 📝 Additional useful information
