@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import { getPosts } from "../lib/posts.mjs";
+const posts = await getPosts();
+---
+<Base title="News">
+  <h1>News</h1>
+  {posts.map((post) => {
+    const href = post.external ? post.data.link : post.url;
+    return (
+      <>
+        <article class="post">
+          <div class="post-image" class="float-start col-md-3">
+            <a class="post-thumbnail" href={href}>
+              <img src={`/assets/img/${post.data.img}`} class="img-fluid" alt={post.data.alt || post.data.title} />
+            </a>
+          </div>
+          <div class="post-content" style="float:left; margin-left:2em; max-width:500px;">
+            <a href={href}>{post.data.title}{post.external ? <span class="link-arrow"> ↗</span> : null}</a>
+            <div class="post-date">{post.short}&nbsp;&nbsp;&nbsp;&nbsp;</div>
+          </div>
+        </article>
+
+        <div style="clear:both;">&nbsp;</div>
+      </>
+    );
+  })}
+</Base>
