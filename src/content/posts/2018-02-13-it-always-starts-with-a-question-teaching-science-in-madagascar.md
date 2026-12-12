@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Cara writes for NatGeo about teaching ecological modeling in Madagascar -- "It always starts with a question"
-date: 2018-02-13 00:00:00 +0300
+date: 2018-02-13 12:00:00 -0800
 description:  # Add post description (optional)
 img: tsilavo-chameleon.jpg # Add image post (optional)
 alt: Tsilavo Rasolonjatovo holding a chameleon in Madagascar.

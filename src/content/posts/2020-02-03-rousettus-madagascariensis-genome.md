@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Ekipa Fanihy releases the Rousettus madagascariensis genome open-access with the DNA Zoo
-date: 2020-02-03 01:00:00 +0300
+date: 2020-02-03 12:00:00 -0800
 description:  
 img: rousettus_madagascariensis.JPG # Add image post (optional)
 alt: Rousettus madagascariensis fruit bat.

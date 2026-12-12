@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Cara is named a 2020 L'Oréal USA For Women in Science Fellow
-date: 2020-11-17 01:00:00 +0300
+date: 2020-11-16 12:00:00 -0800
 description:  (optional)
 img: loreal-FWIS-2020.png # Add image post (optional)
 alt: L’Oréal USA For Women in Science 2020 logo.

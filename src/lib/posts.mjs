@@ -33,6 +33,12 @@ export async function getPosts() {
     const p = parts(date);
     const file = e.filePath.split("/").pop().replace(/\.(markdown|md)$/, "");
     const slug = file.replace(/^\d{4}-\d{2}-\d{2}-/, ""); // keeps the file name's case, like Jekyll
+    // The file name's date is the intended date. The date shown (and an external-link post's stub URL) uses the
+    // site timezone, so a `date:` whose offset puts it on another day there would show the wrong day. Fail the build.
+    const fileDate = file.slice(0, 10);
+    if (`${p.year}-${p.month}-${p.day}` !== fileDate) {
+      throw new Error(`Post ${file}: date ${e.data.date} is ${p.year}-${p.month}-${p.day} in ${TZ}, not ${fileDate}. Use 12:00:00 Pacific on the file-name date (-0800 in winter, -0700 in summer).`);
+    }
     const external = Boolean(e.data.link);
     const url = external ? `/${p.year}/${p.month}/${p.day}/${slug}.html` : e.data.permalink;
     if (!url) throw new Error(`Post ${file} has neither permalink nor link`);

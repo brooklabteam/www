@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Nextstrain community build for Madagascar now live!
-date: 2022-04-02 01:00:00 -0700
+date: 2022-04-03 12:00:00 -0700
 description:  (optional)
 img: nextstrain-mada.png
 tags: [Madagascar, SARS-CoV-2] # add tag

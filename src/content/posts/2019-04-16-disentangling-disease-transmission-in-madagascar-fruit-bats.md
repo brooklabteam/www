@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Cara explains her new bat serology paper in a blog post with the Journal of Animal Ecology
-date: 2019-04-16 01:00:00 +0300
+date: 2019-04-16 12:00:00 -0700
 description:  # Add post description (optional)
 img: eidolon_JAE_blog.jpg # Add image post (optional)
 alt: Image from Journal of Animal Ecology blog about Eidolon bat research.

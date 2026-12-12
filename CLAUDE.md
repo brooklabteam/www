@@ -47,7 +47,7 @@ Create a file in `src/content/posts/` named `YYYY-MM-DD-short-title.md` with thi
 ```yaml
 ---
 title: Your Post Title Here
-date: 2025-01-01 01:00:00 -0700
+date: 2025-01-01 12:00:00 -0800
 description: (optional)
 img: your-image.jpg        # filename only — file goes in public/assets/img/
 alt: Brief image alt text.
@@ -66,6 +66,8 @@ Write the post body below the `---` in Markdown. HTML is allowed inline (used fo
 Common Bootstrap width classes: `col-md-3`, `col-md-5`, `col-md-6`, `col-md-10`, `col-md-12`.
 Use `class="float-start ..."` to wrap text around an image; add `<div style="clear:both;">&nbsp;</div>` after to clear the float.
 
+**Date:** use 12:00:00 Pacific on the file-name date, with that day's offset (`-0800` in winter, `-0700` in summer). Dates are shown in America/Los_Angeles, and the build fails if a post's date lands on a different day there than its file name (the check is in `src/lib/posts.mjs`). Noon keeps a wrong offset from crossing midnight. Changing an external-link post's date moves its stub URL (`/YYYY/MM/DD/<slug>.html`), so add a `301` from the old one in `public/_redirects`.
+
 Posts appear on `/news` sorted by date (newest first). The `img` field is required — it shows as the thumbnail on the news index.
 
 **Keep the permalink slug all-lowercase.** URLs are case-sensitive on Cloudflare, so `/news/My-Slug` and `/news/my-slug` are different pages — a mixed-case slug 404s for anyone who types or links it in lowercase. The CI build fails if any post permalink contains an uppercase letter.
@@ -80,7 +82,7 @@ There are two post patterns, and both show up together in the `/news` feed:
 ```yaml
 ---
 title: Cara appears on a CNN special about bats and COVID-19
-date: 2020-06-14 01:00:00 +0300
+date: 2020-06-14 12:00:00 -0700
 img: bats-cnn.jpg
 alt: Brief image alt text.
 tags: [bats, COVID-19]
