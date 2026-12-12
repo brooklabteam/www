@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is the [Brook Lab](https://brooklab.org) website — a Jekyll static site deployed via Cloudflare Pages. Content is written in Markdown.
+This is the [Brook Lab](https://brooklab.org) website — a Jekyll static site deployed as a Cloudflare Worker (static assets). Content is written in Markdown.
 
 ## Local Development
 
@@ -54,7 +54,7 @@ Use `class="float-start ..."` to wrap text around an image; add `<div style="cle
 
 Posts appear on `/news` sorted by date (newest first). The `img` field is required — it shows as the thumbnail on the news index.
 
-**Keep the permalink slug all-lowercase.** URLs are case-sensitive on Cloudflare Pages, so `/news/My-Slug` and `/news/my-slug` are different pages — a mixed-case slug 404s for anyone who types or links it in lowercase. The CI build fails if any post permalink contains an uppercase letter.
+**Keep the permalink slug all-lowercase.** URLs are case-sensitive on Cloudflare, so `/news/My-Slug` and `/news/my-slug` are different pages — a mixed-case slug 404s for anyone who types or links it in lowercase. The CI build fails if any post permalink contains an uppercase letter.
 
 ### Two kinds of news posts
 
@@ -116,7 +116,7 @@ Nav links are hardcoded in `_includes/header.html`. To add/remove a nav item, ed
 
 ## Deployment
 
-- **Production:** Cloudflare Pages builds and deploys automatically from `main` (project `brooklab-www`). No manual step needed after pushing. `functions/pio/[[path]].js` is a Cloudflare Pages Function proxying Plausible Analytics.
+- **Production:** the Cloudflare Worker `www` builds and deploys automatically from `main` (Workers Builds: `bundle install && bundle exec jekyll build`, then `npx wrangler deploy`). No manual step needed after pushing. See the Cloudflare Worker section below.
 - **CI:** GitHub Actions (`.github/workflows/jekyll.yml`) runs `jekyll build`, HTMLProofer, and a CV-link check on every push/PR to verify the build.
 
 ## Todo
@@ -125,11 +125,11 @@ Nav links are hardcoded in `_includes/header.html`. To add/remove a nav item, ed
 - Explore consolidating external sites (e2m2, coding4conservation, batid)
 - Explore dependencies/build management for ekipafanihy-www
 
-## Cloudflare Worker (migration in progress)
+## Cloudflare Worker
 
-The site is moving from Cloudflare Pages to a Cloudflare Worker with static assets (see `brooklabteam/www-infra` `TODO.md`, "Next big project"; ekipafanihy is already done). Until cutover, **Pages still serves production** and `functions/pio/[[path]].js` stays.
+The site runs as the Cloudflare Worker `www` (moved from Cloudflare Pages in December 2026; the Pages project is deleted). Hosting and DNS details live in `brooklabteam/www-infra`.
 
-- `wrangler.jsonc`: Worker `www`, serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is deliberately not declared yet.
-- `src/worker.js`: the Plausible proxy (same behavior as the Pages Function); `ANALYTICS_HOSTS` is the one per-site line. Canonical copy: `www-infra/shared/src/worker.js`.
-- `package.json` exists only for `wrangler`; `.node-version` pins Node for the Workers build. Jekyll still builds the site (`bundle exec jekyll build`).
-
+- `wrangler.jsonc`: serves `_site`, runs `src/worker.js` first only for `/pio/*`, and enables `workers.dev` preview URLs. The production domain is a Custom Domain set in the dashboard, not here.
+- `src/worker.js`: the Plausible proxy. `ANALYTICS_HOSTS` is the one per-site line; canonical copy is `www-infra/shared/src/worker.js`. Only `brooklab.org` forwards to Plausible; previews and `workers.dev` get an inert response.
+- `package.json` exists only for `wrangler`; `.node-version` pins Node. CI runs `wrangler deploy --dry-run` to validate the config.
+- `_redirects` rules need an explicit status code (e.g. `301`): Cloudflare defaults to 302 when none is written. CI enforces this.

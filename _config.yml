@@ -14,7 +14,6 @@ include:
 exclude:
   - CLAUDE.md
   - README.md
-  - functions
   - src
   - wrangler.jsonc
   - package.json
