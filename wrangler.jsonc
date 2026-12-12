@@ -3,13 +3,13 @@
   // The Workers Builds build command is set in the dashboard (Workers Builds ignores [build] here):
   //   bundle install && bundle exec jekyll build
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "brooklab-www",
+  "name": "www",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-12",
   "observability": {
     "enabled": true
   },
-  // Branch/PR previews on workers.dev (<branch>-brooklab-www.carabrook.workers.dev).
+  // Branch/PR previews on workers.dev (<branch>-www.carabrook.workers.dev).
   // Set here rather than in the dashboard so it stays in version control.
   "preview_urls": true,
   "previews": {},
