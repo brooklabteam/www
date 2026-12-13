@@ -1,28 +1,46 @@
 ---
+// The /news index: one card per post, newest first. A hosted post's card links to its page; an
+// external-link post's card links straight to the article (marked ↗) and names the outlet.
 import Base from "../layouts/Base.astro";
 import { getPosts } from "../lib/posts.mjs";
 const posts = await getPosts();
+
+// Outlet names for external-link posts, by host. Unlisted hosts show the host name without "www.".
+const OUTLETS = {
+  "animalecologyinfocus.com": "Animal Ecology in Focus",
+  "blog.nationalgeographic.org": "National Geographic",
+  "www.dnazoo.org": "DNA Zoo",
+  "www.youtube.com": "YouTube",
+  "www.thenakedscientists.com": "The Naked Scientists",
+  "blogs.scientificamerican.com": "Scientific American",
+  "whowhatwhy.org": "WhoWhatWhy",
+  "cnnpressroom.blogs.cnn.com": "CNN",
+  "www.aaas.org": "AAAS",
+  "news.berkeley.edu": "Berkeley News",
+};
+function outlet(link) {
+  const host = new URL(link).hostname;
+  return OUTLETS[host] || host.replace(/^www\./, "");
+}
 ---
 <Base title="News">
   <h1>News</h1>
-  {posts.map((post) => {
-    const href = post.external ? post.data.link : post.url;
-    return (
-      <>
-        <article class="post">
-          <div class="post-image" class="float-start col-md-3">
-            <a class="post-thumbnail" href={href}>
-              <img src={`/assets/img/${post.data.img}`} class="img-fluid" alt={post.data.alt || post.data.title} />
+  <div class="row g-4 news-cards">
+    {posts.map((post) => {
+      const href = post.external ? post.data.link : post.url;
+      return (
+        <div class="col-sm-6 col-md-4">
+          <article class="card h-100 news-card">
+            <a href={href} class="news-card-image">
+              <img src={`/assets/img/${post.data.img}`} alt={post.data.alt || post.data.title} loading="lazy" />
             </a>
-          </div>
-          <div class="post-content" style="float:left; margin-left:2em; max-width:500px;">
-            <a href={href}>{post.data.title}{post.external ? <span class="link-arrow"> ↗</span> : null}</a>
-            <div class="post-date">{post.short}&nbsp;&nbsp;&nbsp;&nbsp;</div>
-          </div>
-        </article>
-
-        <div style="clear:both;">&nbsp;</div>
-      </>
-    );
-  })}
+            <div class="card-body">
+              <div class="news-card-meta">{post.short}{post.external ? ` · ${outlet(post.data.link)}` : null}</div>
+              <a href={href} class="news-card-title stretched-link">{post.data.title}{post.external ? <span class="link-arrow"> ↗</span> : null}</a>
+            </div>
+          </article>
+        </div>
+      );
+    })}
+  </div>
 </Base>
