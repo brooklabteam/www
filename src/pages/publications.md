@@ -4,9 +4,16 @@ title: Publications
 ---
 <a href="https://scholar.google.com/citations?user=jDzdfmMAAAAJ&hl=en&oi=ao">Google Scholar Page</a>
 
+<h2>In Review</h2>
+
+- **Kettenburg G**, **Ranaivoson HC**, **Ruhs EC**, Sterling SL, Yan L, Rekedal MS, **Andrianiaina AF**, **Andry S**, Henry AR, Davis RL, Longtine ER, Godbole S, Laboune F, Raharinosy V, Randriambolamanantsoa TH, Lacoste V, Héraud J-M, Dussart P, Douek DC, Broder CC, Laing ED, Rozins C, and **Brook CE**. Diversity and dynamics of henipaviruses in Malagasy fruit bats. In Review. [Link to ResearchSquare preprint](https://doi.org/10.21203/rs.3.rs-11778094/v1).
+
+- **Voirin CJ**, **Kettenburg G**, and **Brook CE**. On spillover: Characterizing the use of mathematical models to understand viral zoonotic disease dynamics. In Review. 
+
+
 <h2>In Revision</h2>
 
-- **Ruhs EC**, **Kettenburg G**, **Andrianiaina A**, **Andry S**, **Ranaivoson HC**, Grewe F, and **Brook CE**. Quantifying the seasonal reproductive cycle in three species of Malagasy fruit bats, with implications for pathogen and population dynamics. In Review.  [Link to bioRxiv Preprint](https://www.biorxiv.org/content/10.1101/2024.08.21.608949v1). 
+- **Ruhs EC**, **Kettenburg G**, **Andrianiaina A**, **Andry S**, **Ranaivoson HC**, Grewe F, and **Brook CE**. Endocrinology reveals seasonal reproductive dynamics in three Malagasy fruit bats. In Review.  [Link to bioRxiv Preprint](https://www.biorxiv.org/content/10.1101/2024.08.21.608949v1). 
 
 - **Ruhs EC**, **McFerrin K**, Jones DN, **Cortes-Delgado N**, **Ravelomanantsoa NAF**, Yeoman CJ, Plowright RK, and **Brook CE**. Rapid GIT transit time in volant vertebrates, with implications for convergence in microbiome composition. In Review. [Link to bioRxiv Preprint](https://www.biorxiv.org/content/10.1101/2024.08.09.607319v1). 
 
