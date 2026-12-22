@@ -121,31 +121,87 @@ https://gist.github.com/matthiasg/6153853
   border-radius: 50%;
 }
 
-/* News page (/news): one card per post. Images keep their whole frame (logos, diagrams and
-   photos all fit) inside a 3:2 box with a light background. */
-.news-card .news-card-image {
-  display: block;
-  aspect-ratio: 3 / 2;
-  background: #f8f9fa;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.075);
-  border-radius: calc(0.25rem - 1px) calc(0.25rem - 1px) 0 0;
-  overflow: hidden;
+/* News page (/news): one row per post, grouped by year. Pictures keep their whole frame (logos,
+   diagrams and photos all fit) inside a fixed box, so rows don't move as pictures load. */
+.news-list {
+  margin-top: 1.5rem;
 }
 
-.news-card .news-card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.news-card .news-card-meta {
-  font-size: 0.85rem;
-  color: #6c757d;
-  margin-bottom: 0.35rem;
-}
-
-.news-card .news-card-title {
+.news-list h2 {
+  margin: 2.5rem 0 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--cal-gold);
+  color: var(--cal-blue);
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.3;
+}
+
+.news-list section:first-child h2 {
+  margin-top: 0;
+}
+
+.news-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.news-list li:last-child {
+  border-bottom: 0;
+}
+
+.news-list .news-image img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* a logo's white background blends into the page */
+}
+
+.news-list .news-title:not(.nav-link):not(.navbar-brand):not(.btn-primary) {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  text-decoration: none;
+}
+
+.news-list .news-title:not(.nav-link):not(.navbar-brand):not(.btn-primary):hover {
+  color: var(--cal-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--cal-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.news-list .news-meta {
+  margin-top: 0.25rem;
+  color: #5c656d;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .news-list li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .news-list .news-image img {
+    height: 76px;
+    object-position: top;
+  }
+
+  .news-list .news-title:not(.nav-link):not(.navbar-brand):not(.btn-primary) {
+    font-size: 1rem;
+  }
 }

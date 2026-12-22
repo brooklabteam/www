@@ -1,9 +1,10 @@
 ---
-// The /news index: one card per post, newest first. A hosted post's card links to its page; an
-// external-link post's card links straight to the article (marked ↗) and names the outlet.
+// The /news index: one row per post, newest first, grouped by year. A hosted post links to its page; an
+// external-link post links straight to the article (marked ↗) and names the outlet.
 import Base from "../layouts/Base.astro";
 import { getPosts } from "../lib/posts.mjs";
 const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.year))]; // newest first, as the posts are
 
 // Outlet names for external-link posts, by host. Unlisted hosts show the host name without "www.".
 const OUTLETS = {
@@ -25,22 +26,28 @@ function outlet(link) {
 ---
 <Base title="News">
   <h1>News</h1>
-  <div class="row g-4 news-cards">
-    {posts.map((post) => {
-      const href = post.external ? post.data.link : post.url;
-      return (
-        <div class="col-sm-6 col-md-4">
-          <article class="card h-100 news-card">
-            <a href={href} class="news-card-image">
-              <img src={`/assets/img/${post.data.img}`} alt={post.data.alt || post.data.title} loading="lazy" />
-            </a>
-            <div class="card-body">
-              <div class="news-card-meta">{post.short}{post.external ? ` · ${outlet(post.data.link)}` : null}</div>
-              <a href={href} class="news-card-title stretched-link">{post.data.title}{post.external ? <span class="link-arrow"> ↗</span> : null}</a>
-            </div>
-          </article>
-        </div>
-      );
-    })}
+  <div class="news-list">
+    {years.map((year) => (
+      <section>
+        <h2>{year}</h2>
+        <ol>
+          {posts.filter((post) => post.year === year).map((post) => {
+            const href = post.external ? post.data.link : post.url;
+            return (
+              <li>
+                {/* The title is the link people read; the picture repeats it, so screen readers skip it. */}
+                <a href={href} class="news-image" tabindex="-1" aria-hidden="true">
+                  <img src={`/assets/img/${post.data.img}`} alt="" loading="lazy" />
+                </a>
+                <div>
+                  <a href={href} class="news-title">{post.data.title}{post.external ? <span class="link-arrow">&nbsp;↗</span> : null}</a>
+                  <div class="news-meta">{post.short.replace(" 0", " ")}{post.external ? ` · ${outlet(post.data.link)}` : null}</div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
   </div>
 </Base>
