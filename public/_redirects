@@ -11,10 +11,12 @@
 /index.html / 301
 /join/field-tech /join 301
 /jointhelab /join 301
+/jointhelab.html /join 301
 /jointhelab/team.html /team 301
 /jointhelab/fieldtechjob /join 301
 /labvaluesexpectations /values-and-policies 301
 /people /team 301
+/people/ /team 301
 /publications.html /publications 301
 /research.html /research 301
 /research_interests /research 301
@@ -34,6 +36,12 @@
 /assets/CV_CaraBrook_Full_July2025.pdf /cara-brook 301
 /assets/CV_CaraBrook_Full_December2025.pdf /cara-brook 301
 /assets/CV_CaraBrook_Full_Feb2026.pdf /cara-brook 301
+/carabrook/CV_CaraBrook_Full_November2021.pdf /cara-brook 301
+/assets/CV_CaraBrook_Full_October2021.pdf /cara-brook 301
+/assets/CV_CaraBrook_Full_September2022.pdf /cara-brook 301
+/assets/CV_CaraBrook_Full_October2023.pdf /cara-brook 301
+/assets/CV_CaraBrook_Full_Feb2024.pdf /cara-brook 301
+/assets/CV_CaraBrook_Full_Sept2024 /cara-brook 301
 
 # Redirects from old post titles
 /news/2022-02-20-FR-post /news/gastrointestinal-microbiomes 301
@@ -92,3 +100,37 @@
 /news/Pew-Scholar /news/pew-scholar 301
 /news/Pew-scholar /news/pew-scholar 301
 /news/BatID-2025 /news/batid-2025 301
+/news/ASM-Microbe-2024 /news/asm-microbe-2024 301
+/news/NIH-DP2 /news/nih-dp2 301
+/news/Brook-lab-at-Cal /news/brook-lab-at-cal 301
+
+# BatID 2025 abstracts: the file name used to have a space in it
+/programs/BatID-2025-Final-%20Abstracts.pdf /programs/BatID-2025-Final-Abstracts.pdf 301
+/programs/BatID-2025-Final- /programs/BatID-2025-Final-Abstracts.pdf 301
+
+# Old image addresses still asked for (Cloudflare 404 counts, 2026-12-25 to 2027-01-01).
+# Photos that were taken off the site are left out on purpose.
+/mada-bridge.JPG /assets/mada-bridge.jpg 301
+/carabrook-headshot-2020.jpeg /assets/team/carabrook-headshot-2020.jpeg 301
+/christian_ranaivoson.jpg /assets/team/christian_ranaivoson.jpg 301
+/assets/rijasolo_jeune%20afrique_6_avril_2021.jpg /assets/img/rijasolo_jeune%20afrique_6_avril_2021.jpg 301
+/assets/team/rova_indrianala_ratsimamanga%20.jpg /assets/team/rova_indrianala_ratsimamanga.jpeg 301
+/EkipaFanihyLogoWhite.png /assets/team/EkipaFanihyLogoWhite.png 301
+/assets/EkipaFanihyLogoWhite.png /assets/team/EkipaFanihyLogoWhite.png 301
+/anecia_gentles.jpg /assets/img/anecia_gentles.jpg 301
+/assets/anecia_gentles.jpg /assets/img/anecia_gentles.jpg 301
+/angelo_andrianiaina.jpg /assets/team/angelo_andrianiaina.jpg 301
+/assets/angelo_andrianiaina.jpg /assets/team/angelo_andrianiaina.jpg 301
+/christian_CZB.jpg /assets/research/christian_CZB.jpg 301
+/assets/christian_CZB.jpg /assets/research/christian_CZB.jpg 301
+/ekipa_fanihy_happy.jpg /assets/join/ekipa_fanihy_happy.jpg 301
+/assets/ekipa_fanihy_happy.jpg /assets/join/ekipa_fanihy_happy.jpg 301
+/fifi_ravelomanantsoa.jpg /assets/img/fifi_ravelomanantsoa.jpg 301
+/assets/fifi_ravelomanantsoa.jpg /assets/img/fifi_ravelomanantsoa.jpg 301
+/santino_andry.jpg /assets/team/santino_andry.jpg 301
+/assets/santino_andry.jpg /assets/team/santino_andry.jpg 301
+/assets/baby_bat.png /assets/research/baby_bat.png 301
+/assets/bat_pop.png /assets/research/bat_pop.png 301
+/assets/flying_bat.png /assets/research/flying_bat.png 301
+/assets/MadaSARSCoV2.png /assets/research/MadaSARSCoV2.png 301
+/assets/PaKi_EBOV_induced_10K_200hrs_CELL.gif /assets/research/PaKi_EBOV_induced_10K_200hrs_CELL.gif 301
